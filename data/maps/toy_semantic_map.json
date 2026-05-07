@@ -1,0 +1,56 @@
+{
+  "regions": ["living_room", "corridor", "kitchen", "bedroom", "dining_area"],
+  "objects": [
+    {"id": "sofa_1", "class": "sofa", "region": "living_room"},
+    {"id": "tv_1", "class": "tv", "region": "living_room"},
+    {"id": "shelf_1", "class": "shelf", "region": "corridor"},
+    {"id": "counter_1", "class": "counter", "region": "kitchen"},
+    {"id": "sink_1", "class": "sink", "region": "kitchen"},
+    {"id": "cabinet_1", "class": "cabinet", "region": "kitchen"},
+    {"id": "fridge_1", "class": "refrigerator", "region": "kitchen"},
+    {"id": "table_1", "class": "table", "region": "dining_area"},
+    {"id": "chair_1", "class": "chair", "region": "dining_area"},
+    {"id": "bed_1", "class": "bed", "region": "bedroom"},
+    {"id": "wardrobe_1", "class": "wardrobe", "region": "bedroom"}
+  ],
+  "connectivity": [
+    ["living_room", "corridor"],
+    ["corridor", "kitchen"],
+    ["living_room", "dining_area"],
+    ["corridor", "bedroom"],
+    ["dining_area", "kitchen"]
+  ],
+  "goal_priors": {
+    "mug": {
+      "regions": ["kitchen", "dining_area"],
+      "objects": ["counter", "sink", "cabinet", "table"]
+    },
+    "bed": {
+      "regions": ["bedroom"],
+      "objects": ["wardrobe"]
+    },
+    "chair": {
+      "regions": ["dining_area", "living_room"],
+      "objects": ["table", "desk"]
+    },
+    "bottle": {
+      "regions": ["kitchen", "dining_area", "living_room"],
+      "objects": ["counter", "sink", "table", "sofa"]
+    }
+  },
+  "scene_relations": [
+    {"source": "mug", "relation": "commonly_near", "target": "counter"},
+    {"source": "mug", "relation": "commonly_near", "target": "sink"},
+    {"source": "mug", "relation": "commonly_near", "target": "table"},
+    {"source": "counter", "relation": "located_in", "target": "kitchen"},
+    {"source": "sink", "relation": "located_in", "target": "kitchen"},
+    {"source": "table", "relation": "located_in", "target": "dining_area"},
+    {"source": "bed", "relation": "located_in", "target": "bedroom"}
+  ],
+  "candidate_goals": [
+    {"id": "kitchen_entrance", "path_type": "semantic_relevant_path", "end": "kitchen", "waypoint": [8, 1]},
+    {"id": "dining_table_area", "path_type": "memory_supported_path", "end": "dining_area", "waypoint": [8, 5]},
+    {"id": "bedroom_frontier", "path_type": "information_gain_path", "end": "bedroom", "waypoint": [1, 8]},
+    {"id": "corridor_frontier", "path_type": "shortest_path", "end": "corridor", "waypoint": [4, 1]}
+  ]
+}

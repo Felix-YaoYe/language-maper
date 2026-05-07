@@ -1,0 +1,11 @@
+{
+  "retrieval": {
+    "top_k": 3
+  },
+  "path_summary": {
+    "robot_speed_mps": 0.25
+  },
+  "decision_agent": {
+    "backend": "heuristic"
+  }
+}

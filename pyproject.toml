@@ -1,0 +1,9 @@
+[project]
+name = "rag-nav-agent"
+version = "0.1.0"
+description = "Offline MVP for retrieval-augmented semantic navigation decisions"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["semantic_nav_agent*"]

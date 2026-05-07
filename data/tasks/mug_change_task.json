@@ -1,0 +1,48 @@
+{
+  "goal": "mug",
+  "semantic_map": "data/maps/toy_semantic_map.json",
+  "occupancy_map": "data/maps/toy_occupancy_map.json",
+  "memory_file": "data/memories/toy_memories.json",
+  "active_change_memory_ids": ["change_001"],
+  "num_paths": 4,
+  "current_state": {
+    "location": "living_room",
+    "pose": [1.0, 1.0, 0.0],
+    "visited_regions": ["living_room", "corridor"],
+    "failed_regions": []
+  },
+  "candidate_paths": [
+    {
+      "path_id": "path_A",
+      "path_type": "semantic_relevant_path",
+      "start": "living_room",
+      "end": "kitchen",
+      "region_sequence": ["living_room", "corridor", "kitchen"],
+      "waypoints": [[1, 1], [4, 1], [8, 1]]
+    },
+    {
+      "path_id": "path_B",
+      "path_type": "memory_supported_path",
+      "start": "living_room",
+      "end": "dining_area",
+      "region_sequence": ["living_room", "dining_area", "kitchen"],
+      "waypoints": [[1, 1], [3, 4], [8, 5], [9, 3]]
+    },
+    {
+      "path_id": "path_C",
+      "path_type": "information_gain_path",
+      "start": "living_room",
+      "end": "bedroom",
+      "region_sequence": ["living_room", "corridor", "bedroom"],
+      "waypoints": [[1, 1], [1, 5], [1, 8]]
+    },
+    {
+      "path_id": "path_D",
+      "path_type": "shortest_path",
+      "start": "living_room",
+      "end": "corridor",
+      "region_sequence": ["living_room", "corridor"],
+      "waypoints": [[1, 1], [4, 1]]
+    }
+  ]
+}

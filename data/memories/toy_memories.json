@@ -1,0 +1,76 @@
+{
+  "memories": [
+    {
+      "memory_id": "common_001",
+      "target": "mug",
+      "text": "Mugs are often found in kitchens, on counters, near sinks, or on dining tables.",
+      "type": "semantic_prior"
+    },
+    {
+      "memory_id": "common_002",
+      "target": "bed",
+      "text": "Beds are usually found in bedrooms.",
+      "type": "semantic_prior"
+    },
+    {
+      "memory_id": "traj_001",
+      "type": "trajectory",
+      "goal": "mug",
+      "trajectory_summary": "living_room -> corridor -> kitchen -> counter_area",
+      "passed_regions": ["living_room", "corridor", "kitchen"],
+      "observed_objects": ["counter", "sink", "cabinet"],
+      "result": "success",
+      "found_target": true,
+      "target_location": "counter_area",
+      "text": "In a similar layout, moving from the living room through the corridor into the kitchen led to a mug near the counter."
+    },
+    {
+      "memory_id": "traj_002",
+      "type": "trajectory",
+      "goal": "mug",
+      "trajectory_summary": "living_room -> bedroom",
+      "passed_regions": ["living_room", "bedroom"],
+      "observed_objects": ["bed", "wardrobe"],
+      "result": "failure",
+      "found_target": false,
+      "text": "A similar trajectory entering a bedroom did not find a mug."
+    },
+    {
+      "memory_id": "traj_003",
+      "type": "trajectory",
+      "goal": "mug",
+      "trajectory_summary": "living_room -> dining_area -> table_area",
+      "passed_regions": ["living_room", "dining_area"],
+      "observed_objects": ["table", "chair"],
+      "result": "success",
+      "found_target": true,
+      "target_location": "table_area",
+      "text": "Dining tables sometimes contain mugs, especially when connected to a kitchen."
+    },
+    {
+      "memory_id": "traj_004",
+      "type": "trajectory",
+      "goal": "bottle",
+      "trajectory_summary": "living_room -> sofa_area",
+      "passed_regions": ["living_room"],
+      "observed_objects": ["sofa", "tv"],
+      "result": "success",
+      "found_target": true,
+      "text": "A bottle was previously found near the sofa in the living room."
+    },
+    {
+      "memory_id": "change_001",
+      "type": "change",
+      "active": false,
+      "location": "corridor",
+      "affected_paths": ["path_A"],
+      "affected_regions": ["corridor", "kitchen"],
+      "old_state": "corridor was free",
+      "new_state": "corridor is blocked by a box",
+      "change_type": "blocked_path",
+      "navigation_impact_level": "high",
+      "navigation_impact": "The corridor segment to the kitchen is blocked by a box, so the direct kitchen path is currently unreliable.",
+      "text": "The previous path to the kitchen through the corridor may no longer be reliable."
+    }
+  ]
+}
