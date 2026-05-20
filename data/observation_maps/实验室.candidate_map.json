@@ -1,0 +1,463 @@
+{
+  "schema_version": "candidate_semantic_graph_v1",
+  "source_document": "D:\\work\\language-maper\\data\\photo_descriptions\\实验室.description.json",
+  "source_image": "D:\\work\\language-maper\\data\\photos\\实验室.jpg",
+  "association_mode": "no_geometry",
+  "nodes": [
+    {
+      "id": "viewpoint_obs_4ae2c4c7",
+      "type": "visual_observation",
+      "scene_type": "office",
+      "summary": "An indoor office space with cubicles, desks, and various office supplies. The area appears organized but not actively used at the moment.",
+      "pose": null,
+      "region": null
+    },
+    {
+      "id": "cubicle_area",
+      "type": "region_candidate",
+      "label": "cubicle_area",
+      "description": "The main workspace area with multiple cubicles and desks.",
+      "status": "unconfirmed",
+      "source": "D:\\work\\language-maper\\data\\photo_descriptions\\实验室.description.json"
+    },
+    {
+      "id": "background_area",
+      "type": "region_candidate",
+      "label": "background_area",
+      "description": "The back area of the office with a door and some stored items.",
+      "status": "unconfirmed",
+      "source": "D:\\work\\language-maper\\data\\photo_descriptions\\实验室.description.json"
+    },
+    {
+      "id": "candidate_desk_1",
+      "type": "object_candidate",
+      "class": "desk",
+      "original_class": "desk",
+      "attributes": [
+        "white",
+        "occupied"
+      ],
+      "image_region": "front_left",
+      "location_text": "left side, front",
+      "region_hint": "cubicle_area",
+      "confidence": 0.95,
+      "navigation_value": 0.8,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_001"
+    },
+    {
+      "id": "candidate_cubicle_wall_1",
+      "type": "object_candidate",
+      "class": "partition",
+      "original_class": "cubicle_wall",
+      "attributes": [
+        "blue",
+        "glass"
+      ],
+      "image_region": "front_left",
+      "location_text": "left side, front",
+      "region_hint": "cubicle_area",
+      "confidence": 0.9,
+      "navigation_value": 0.7,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_002"
+    },
+    {
+      "id": "candidate_stool_1",
+      "type": "object_candidate",
+      "class": "chair_like",
+      "original_class": "stool",
+      "attributes": [
+        "orange"
+      ],
+      "image_region": "front_right",
+      "location_text": "foreground, right",
+      "region_hint": "cubicle_area",
+      "confidence": 0.9,
+      "navigation_value": 0.6,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_003"
+    },
+    {
+      "id": "candidate_door_1",
+      "type": "object_candidate",
+      "class": "door",
+      "original_class": "door",
+      "attributes": [
+        "brown",
+        "closed"
+      ],
+      "image_region": "back_center",
+      "location_text": "background, center",
+      "region_hint": "background_area",
+      "confidence": 0.95,
+      "navigation_value": 0.5,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_004"
+    },
+    {
+      "id": "candidate_box_1",
+      "type": "object_candidate",
+      "class": "box",
+      "original_class": "box",
+      "attributes": [
+        "cardboard"
+      ],
+      "image_region": "back_right",
+      "location_text": "background, right",
+      "region_hint": "background_area",
+      "confidence": 0.85,
+      "navigation_value": 0.4,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_005"
+    },
+    {
+      "id": "candidate_vent_1",
+      "type": "object_candidate",
+      "class": "ceiling_vent",
+      "original_class": "vent",
+      "attributes": [
+        "ceiling",
+        "rectangular"
+      ],
+      "image_region": "upper_center",
+      "location_text": "ceiling, top center",
+      "region_hint": "cubicle_area",
+      "confidence": 0.98,
+      "navigation_value": 0.3,
+      "position": null,
+      "position_confidence": 0.0,
+      "status": "unconfirmed",
+      "source_observation": "viewpoint_obs_4ae2c4c7_obs_006"
+    }
+  ],
+  "edges": [
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observes",
+      "target": "cubicle_area",
+      "confidence": 0.6,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observes",
+      "target": "background_area",
+      "confidence": 0.6,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_desk_1",
+      "confidence": 0.95,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "cubicle_area",
+      "relation": "likely_contains",
+      "target": "candidate_desk_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_cubicle_wall_1",
+      "confidence": 0.9,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "cubicle_area",
+      "relation": "likely_contains",
+      "target": "candidate_cubicle_wall_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_stool_1",
+      "confidence": 0.9,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "cubicle_area",
+      "relation": "likely_contains",
+      "target": "candidate_stool_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_door_1",
+      "confidence": 0.95,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "background_area",
+      "relation": "likely_contains",
+      "target": "candidate_door_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_box_1",
+      "confidence": 0.85,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "background_area",
+      "relation": "likely_contains",
+      "target": "candidate_box_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "viewpoint_obs_4ae2c4c7",
+      "relation": "observed_from",
+      "target": "candidate_vent_1",
+      "confidence": 0.98,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "cubicle_area",
+      "relation": "likely_contains",
+      "target": "candidate_vent_1",
+      "confidence": 0.75,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "candidate_desk_1",
+      "relation": "in_front_of",
+      "target": "candidate_cubicle_wall_1",
+      "confidence": 0.9,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "candidate_door_1",
+      "relation": "behind",
+      "target": "candidate_desk_1",
+      "confidence": 0.85,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "candidate_box_1",
+      "relation": "near",
+      "target": "candidate_door_1",
+      "confidence": 0.8,
+      "source_type": "vlm_observation"
+    },
+    {
+      "source": "candidate_box_1",
+      "relation": "potential_risk",
+      "target": "viewpoint_obs_4ae2c4c7",
+      "confidence": 0.5,
+      "risk": "minor_obstacle",
+      "source_type": "vlm_observation"
+    }
+  ],
+  "normalized_observations": {
+    "source_document": "D:\\work\\language-maper\\data\\photo_descriptions\\实验室.description.json",
+    "source_image": "D:\\work\\language-maper\\data\\photos\\实验室.jpg",
+    "viewpoint": {
+      "id": "viewpoint_obs_4ae2c4c7",
+      "type": "visual_observation",
+      "scene_type": "office",
+      "summary": "An indoor office space with cubicles, desks, and various office supplies. The area appears organized but not actively used at the moment.",
+      "pose": null,
+      "region": null
+    },
+    "regions": [
+      {
+        "id": "cubicle_area",
+        "label": "cubicle_area",
+        "description": "The main workspace area with multiple cubicles and desks."
+      },
+      {
+        "id": "background_area",
+        "label": "background_area",
+        "description": "The back area of the office with a door and some stored items."
+      }
+    ],
+    "observations": [
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_001",
+        "source_object_id": "desk_1",
+        "class": "desk",
+        "original_class": "desk",
+        "attributes": [
+          "white",
+          "occupied"
+        ],
+        "location_text": "left side, front",
+        "image_region": "front_left",
+        "region_hint": "cubicle_area",
+        "confidence": 0.95,
+        "navigation_value": 0.8,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      },
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_002",
+        "source_object_id": "cubicle_wall_1",
+        "class": "partition",
+        "original_class": "cubicle_wall",
+        "attributes": [
+          "blue",
+          "glass"
+        ],
+        "location_text": "left side, front",
+        "image_region": "front_left",
+        "region_hint": "cubicle_area",
+        "confidence": 0.9,
+        "navigation_value": 0.7,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      },
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_003",
+        "source_object_id": "stool_1",
+        "class": "chair_like",
+        "original_class": "stool",
+        "attributes": [
+          "orange"
+        ],
+        "location_text": "foreground, right",
+        "image_region": "front_right",
+        "region_hint": "cubicle_area",
+        "confidence": 0.9,
+        "navigation_value": 0.6,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      },
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_004",
+        "source_object_id": "door_1",
+        "class": "door",
+        "original_class": "door",
+        "attributes": [
+          "brown",
+          "closed"
+        ],
+        "location_text": "background, center",
+        "image_region": "back_center",
+        "region_hint": "background_area",
+        "confidence": 0.95,
+        "navigation_value": 0.5,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      },
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_005",
+        "source_object_id": "box_1",
+        "class": "box",
+        "original_class": "box",
+        "attributes": [
+          "cardboard"
+        ],
+        "location_text": "background, right",
+        "image_region": "back_right",
+        "region_hint": "background_area",
+        "confidence": 0.85,
+        "navigation_value": 0.4,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      },
+      {
+        "obs_id": "viewpoint_obs_4ae2c4c7_obs_006",
+        "source_object_id": "vent_1",
+        "class": "ceiling_vent",
+        "original_class": "vent",
+        "attributes": [
+          "ceiling",
+          "rectangular"
+        ],
+        "location_text": "ceiling, top center",
+        "image_region": "upper_center",
+        "region_hint": "cubicle_area",
+        "confidence": 0.98,
+        "navigation_value": 0.3,
+        "position": null,
+        "position_confidence": 0.0,
+        "source": "qwen_vl",
+        "viewpoint_id": "viewpoint_obs_4ae2c4c7"
+      }
+    ],
+    "relations": [
+      {
+        "source": "desk_1",
+        "relation": "in_front_of",
+        "target": "cubicle_wall_1",
+        "confidence": 0.9,
+        "source_type": "vlm_observation"
+      },
+      {
+        "source": "door_1",
+        "relation": "behind",
+        "target": "desk_1",
+        "confidence": 0.85,
+        "source_type": "vlm_observation"
+      },
+      {
+        "source": "box_1",
+        "relation": "near",
+        "target": "door_1",
+        "confidence": 0.8,
+        "source_type": "vlm_observation"
+      }
+    ],
+    "navigation_relevance": {
+      "candidate_goal_regions": [
+        {
+          "id": "desk_1",
+          "relevance": "high"
+        }
+      ],
+      "obstacles_or_risks": [
+        {
+          "id": "box_1",
+          "risk": "minor_obstacle"
+        }
+      ],
+      "useful_landmarks": [
+        {
+          "id": "door_1",
+          "relevance": "medium"
+        }
+      ],
+      "semantic_map_hints": [
+        "cubicle_area",
+        "background_area"
+      ]
+    },
+    "uncertainty": "Low to moderate; the scene is clear but some details like text on objects are indistinct."
+  },
+  "notes": [
+    "VLM observations are soft evidence only.",
+    "object_candidate nodes must not be treated as confirmed map objects until geometry or repeated observations validate them."
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "scene_type": "office",
+  "summary": "An indoor office space with cubicles, desks, and various office supplies. The area appears organized but not actively used at the moment.",
+  "regions": [
+    {
+      "id": "cubicle_area",
+      "description": "The main workspace area with multiple cubicles and desks."
+    },
+    {
+      "id": "background_area",
+      "description": "The back area of the office with a door and some stored items."
+    }
+  ],
+  "objects": [
+    {
+      "id": "desk_1",
+      "class": "desk",
+      "attributes": ["white", "occupied"],
+      "location": "left side, front",
+      "confidence": 0.95,
+      "navigation_value": 0.8
+    },
+    {
+      "id": "cubicle_wall_1",
+      "class": "cubicle_wall",
+      "attributes": ["blue", "glass"],
+      "location": "left side, front",
+      "confidence": 0.9,
+      "navigation_value": 0.7
+    },
+    {
+      "id": "stool_1",
+      "class": "stool",
+      "attributes": ["orange"],
+      "location": "foreground, right",
+      "confidence": 0.9,
+      "navigation_value": 0.6
+    },
+    {
+      "id": "door_1",
+      "class": "door",
+      "attributes": ["brown", "closed"],
+      "location": "background, center",
+      "confidence": 0.95,
+      "navigation_value": 0.5
+    },
+    {
+      "id": "box_1",
+      "class": "box",
+      "attributes": ["cardboard"],
+      "location": "background, right",
+      "confidence": 0.85,
+      "navigation_value": 0.4
+    },
+    {
+      "id": "vent_1",
+      "class": "vent",
+      "attributes": ["ceiling", "rectangular"],
+      "location": "ceiling, top center",
+      "confidence": 0.98,
+      "navigation_value": 0.3
+    }
+  ],
+  "spatial_relations": [
+    {
+      "source": "desk_1",
+      "relation": "in_front_of",
+      "target": "cubicle_wall_1",
+      "confidence": 0.9
+    },
+    {
+      "source": "door_1",
+      "relation": "behind",
+      "target": "desk_1",
+      "confidence": 0.85
+    },
+    {
+      "source": "box_1",
+      "relation": "next_to",
+      "target": "door_1",
+      "confidence": 0.8
+    }
+  ],
+  "navigation_relevance": {
+    "candidate_goal_regions": [
+      {
+        "id": "desk_1",
+        "relevance": "high"
+      }
+    ],
+    "obstacles_or_risks": [
+      {
+        "id": "box_1",
+        "risk": "minor_obstacle"
+      }
+    ],
+    "useful_landmarks": [
+      {
+        "id": "door_1",
+        "relevance": "medium"
+      }
+    ],
+    "semantic_map_hints": [
+      "cubicle_area",
+      "background_area"
+    ]
+  },
+  "text_observations": [],
+  "uncertainty": "Low to moderate; the scene is clear but some details like text on objects are indistinct."
+
+  
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  

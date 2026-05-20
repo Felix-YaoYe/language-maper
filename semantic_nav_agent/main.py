@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from semantic_nav_agent.agent.llm_decision_agent import LLMDecisionAgent
+from semantic_nav_agent.agent.qwen_backend import QwenDecisionBackend
 from semantic_nav_agent.maps.occupancy_map import OccupancyMap
 from semantic_nav_agent.maps.scene_graph import SceneGraph
 from semantic_nav_agent.maps.semantic_map import SemanticMap
@@ -35,7 +36,32 @@ def _resolve_path(value: str | Path, base: Path | None = None) -> Path:
     return (PROJECT_ROOT / path).resolve()
 
 
-def run_task(task_file: str | Path = DEFAULT_TASK, top_k: int = 3) -> dict[str, Any]:
+def _build_decision_model(
+    backend: str,
+    qwen_model: str | None = None,
+    qwen_base_url: str | None = None,
+    qwen_timeout: float = 60.0,
+) -> Any:
+    if backend == "heuristic":
+        return None
+    if backend == "qwen":
+        return QwenDecisionBackend(model=qwen_model, base_url=qwen_base_url, timeout=qwen_timeout)
+    if backend == "auto":
+        try:
+            return QwenDecisionBackend(model=qwen_model, base_url=qwen_base_url, timeout=qwen_timeout)
+        except Exception:
+            return None
+    raise ValueError(f"Unsupported decision backend: {backend}")
+
+
+def run_task(
+    task_file: str | Path = DEFAULT_TASK,
+    top_k: int = 3,
+    decision_backend: str = "heuristic",
+    qwen_model: str | None = None,
+    qwen_base_url: str | None = None,
+    qwen_timeout: float = 60.0,
+) -> dict[str, Any]:
     task_path = _resolve_path(task_file)
     task = _load_json(task_path)
 
@@ -87,7 +113,13 @@ def run_task(task_file: str | Path = DEFAULT_TASK, top_k: int = 3) -> dict[str, 
         hops=task.get("subgraph_hops", 2),
     )
 
-    agent = LLMDecisionAgent()
+    model = _build_decision_model(
+        backend=decision_backend,
+        qwen_model=qwen_model,
+        qwen_base_url=qwen_base_url,
+        qwen_timeout=qwen_timeout,
+    )
+    agent = LLMDecisionAgent(model=model)
     decision = agent.decide(
         goal=task["goal"],
         current_state=task["current_state"],
@@ -113,6 +145,7 @@ def run_task(task_file: str | Path = DEFAULT_TASK, top_k: int = 3) -> dict[str, 
         "retrieved_memories": retrieved_by_path,
         "task_subgraph": task_subgraph,
         "decision": decision,
+        "decision_backend": decision_backend if model is not None else "heuristic",
         "verification": verification,
     }
 
@@ -145,10 +178,30 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the RAG-NavAgent offline MVP.")
     parser.add_argument("--task", default=str(DEFAULT_TASK), help="Path to a task JSON file.")
     parser.add_argument("--top-k", type=int, default=3, help="Number of memories to retrieve per path.")
+    parser.add_argument(
+        "--backend",
+        choices=["heuristic", "qwen", "auto"],
+        default="heuristic",
+        help="Decision backend. Use qwen for DashScope/Qwen API, auto for Qwen when key exists.",
+    )
+    parser.add_argument("--qwen-model", default=None, help="Qwen model name, for example qwen-plus.")
+    parser.add_argument(
+        "--qwen-base-url",
+        default=None,
+        help="DashScope OpenAI-compatible base URL. Defaults to the Beijing endpoint.",
+    )
+    parser.add_argument("--qwen-timeout", type=float, default=60.0, help="Qwen API timeout in seconds.")
     parser.add_argument("--json", action="store_true", help="Print the full structured result.")
     args = parser.parse_args()
 
-    result = run_task(args.task, top_k=args.top_k)
+    result = run_task(
+        args.task,
+        top_k=args.top_k,
+        decision_backend=args.backend,
+        qwen_model=args.qwen_model,
+        qwen_base_url=args.qwen_base_url,
+        qwen_timeout=args.qwen_timeout,
+    )
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:

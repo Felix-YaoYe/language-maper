@@ -1,0 +1,38 @@
+{
+  "source_image": "D:\\work\\language-maper\\data\\photos\\实验室.jpg",
+  "description_schema_version": "photo_scene_v1",
+  "model": "qwen-vl-plus",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "parse_status": "invalid_json",
+  "parse_error": "Invalid JSON response at line 109, column 109: Expecting ',' delimiter",
+  "raw_response": "{\n  \"scene_type\": \"office\",\n  \"summary\": \"An indoor office space with cubicles, desks, and various office supplies. The area appears organized but not actively used at the moment.\",\n  \"regions\": [\n    {\n      \"id\": \"cubicle_area\",\n      \"description\": \"The main workspace area with multiple cubicles and desks.\"\n    },\n    {\n      \"id\": \"background_area\",\n      \"description\": \"The back area of the office with a door and some stored items.\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"desk_1\",\n      \"class\": \"desk\",\n      \"attributes\": [\"white\", \"occupied\"],\n      \"location\": \"left side, front\",\n      \"confidence\": 0.95,\n      \"navigation_value\": 0.8\n    },\n    {\n      \"id\": \"cubicle_wall_1\",\n      \"class\": \"cubicle_wall\",\n      \"attributes\": [\"blue\", \"glass\"],\n      \"location\": \"left side, front\",\n      \"confidence\": 0.9,\n      \"navigation_value\": 0.7\n    },\n    {\n      \"id\": \"stool_1\",\n      \"class\": \"stool\",\n      \"attributes\": [\"orange\"],\n      \"location\": \"foreground, right\",\n      \"confidence\": 0.9,\n      \"navigation_value\": 0.6\n    },\n    {\n      \"id\": \"door_1\",\n      \"class\": \"door\",\n      \"attributes\": [\"brown\", \"closed\"],\n      \"location\": \"background, center\",\n      \"confidence\": 0.95,\n      \"navigation_value\": 0.5\n    },\n    {\n      \"id\": \"box_1\",\n      \"class\": \"box\",\n      \"attributes\": [\"cardboard\"],\n      \"location\": \"background, right\",\n      \"confidence\": 0.85,\n      \"navigation_value\": 0.4\n    },\n    {\n      \"id\": \"vent_1\",\n      \"class\": \"vent\",\n      \"attributes\": [\"ceiling\", \"rectangular\"],\n      \"location\": \"ceiling, top center\",\n      \"confidence\": 0.98,\n      \"navigation_value\": 0.3\n    }\n  ],\n  \"spatial_relations\": [\n    {\n      \"source\": \"desk_1\",\n      \"relation\": \"in_front_of\",\n      \"target\": \"cubicle_wall_1\",\n      \"confidence\": 0.9\n    },\n    {\n      \"source\": \"door_1\",\n      \"relation\": \"behind\",\n      \"target\": \"desk_1\",\n      \"confidence\": 0.85\n    },\n    {\n      \"source\": \"box_1\",\n      \"relation\": \"next_to\",\n      \"target\": \"door_1\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"navigation_relevance\": {\n    \"candidate_goal_regions\": [\n      {\n        \"id\": \"desk_1\",\n        \"relevance\": \"high\"\n      }\n    ],\n    \"obstacles_or_risks\": [\n      {\n        \"id\": \"box_1\",\n        \"risk\": \"minor_obstacle\"\n      }\n    ],\n    \"useful_landmarks\": [\n      {\n        \"id\": \"door_1\",\n        \"relevance\": \"medium\"\n      }\n    ],\n    \"semantic_map_hints\": [\n      \"cubicle_area\",\n      \"background_area\"\n    ]\n  },\n  \"text_observations\": [],\n  \"uncertainty\": \"Low to moderate; the scene is clear but some details like text on objects are indistinct.\"\n\n  \n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n",
+  "description": {
+    "scene_type": "unknown",
+    "summary": "The model response could not be parsed as valid JSON.",
+    "regions": [],
+    "objects": [],
+    "spatial_relations": [],
+    "navigation_relevance": {
+      "candidate_goal_regions": [],
+      "obstacles_or_risks": [],
+      "useful_landmarks": [],
+      "semantic_map_hints": []
+    },
+    "text_observations": [],
+    "uncertainty": [
+      "invalid_json_response"
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 889,
+    "total_tokens": 2293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "text_tokens": 889
+    }
+  },
+  "raw_response_file": "D:\\work\\language-maper\\data\\photo_descriptions\\实验室.raw_response.txt"
+}
